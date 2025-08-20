@@ -10,7 +10,10 @@ const counter = new prom.Counter({
   help: 'Contador de Request',
 });
 
+const gauge = new prom.Gauge({ name: 'aula_free_bytes', help: 'exemplo gauge' });
+
 app.get("/", function (req, res) {
+  gauge.set(100 * Math.random());
   counter.inc();
   res.send("Hello World!");
 });
