@@ -12,9 +12,22 @@ const counter = new prom.Counter({
 
 const gauge = new prom.Gauge({ name: 'aula_free_bytes', help: 'exemplo gauge' });
 
+const summary = new prom.Summary({
+  name: 'metric_name',
+  help: 'metric_help',
+});
+
+const histogram = new prom.Histogram({
+  name: 'aula_request_time_seconds',
+  help: 'time_seconds_request',
+  buckets: [0.1, 5, 15, 50, 100, 500],
+});
+
 app.get("/", function (req, res) {
   gauge.set(100 * Math.random());
   counter.inc();
+  summary.observe(10);
+  histogram.observe(10);
   res.send("Hello World!");
 });
 
